@@ -16,7 +16,7 @@ cleaned by System 3 (`clean_ai_text`) before display.
 This is a **Docker Space** running a Streamlit app on port 7860 (Hugging Face
 no longer offers Streamlit as a built-in Space SDK; Docker supports secrets).
 
-## Deploy on Streamlit Community Cloud (free)
+## Deploy the app on streamlit Community Cloud (free)
 
 1. Go to https://share.streamlit.io and sign in with GitHub.
 2. **Create app** → repo `atmsoft-0/school-llm-qa`, branch `main`,
@@ -32,13 +32,13 @@ Get a free key at https://aistudio.google.com/apikey.
 ## Required secret (any host)
 
 | Name | Value |
-| :--- | :--- |
+| :--- | :--- | note: do not add a `GEMINI_MODEL` that makes the default ai 2.5 because google has removed the access to that AI for new Projects
 | `GEMINI_API_KEY` | API key from https://aistudio.google.com/apikey |
 
 Optional: `GEMINI_MODEL` (default `gemini-3.5-flash-lite`). On Hugging Face Spaces
 (requires PRO for Docker), add it under **Settings → Variables and secrets**.
 
-## How it works
+## This is how it works 
 
 1. Every markdown file in `knowledge/` is split into ~800-character chunks.
 2. Chunks are embedded locally with `sentence-transformers` (`all-MiniLM-L6-v2`).
