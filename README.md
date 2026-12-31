@@ -1,67 +1,48 @@
-# School AI Project
+---
+title: Context Aware Q&A
+emoji: 💬
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
 
-Three connected intelligent systems built for class (Dr. Dami's project brief). Every system is designed to be **context-aware**.
+# Context-Aware Q&A (System 2)
 
-## The 3 Systems
+RAG-powered question answering over the School AI Project notes, with answers
+cleaned by System 3 (`clean_ai_text`) before display.
 
-| # | System | Folder | Status |
-| :--- | :--- | :--- | :--- |
-| 1 | **Facial Expression / Emotion Detection** (African dataset + augmentation) | [notebooks/01_emotion_detection_colab.ipynb](notebooks/01_emotion_detection_colab.ipynb) | Trained (87.77% test acc) |
-| 2 | **Context-Aware Q&A System** (LLM + clean output) | [src/qa_system/](src/qa_system/README.md) | Built — Streamlit + Gemini + RAG (HF Spaces ready) |
-| 3 | **AI Text Cleaner** (removes backslashes & funny chars, retains semantics) | [src/text_cleaner/](src/text_cleaner/cleaner.py) | Starter ready |
+This is a **Docker Space** running a Streamlit app on port 7860 (Hugging Face
+no longer offers Streamlit as a built-in Space SDK; Docker supports secrets).
 
-## Project Structure
+## Deploy on Streamlit Community Cloud (free)
 
-```text
-school-llm-project/
-├── README.md
-├── .gitignore
-├── requirements.txt
-├── notes/
-│   ├── 00-project-brief.md     # Dr. Dami's requirements & build order
-│   ├── 01-llm-basics.md        # LLMs, exam analogy, tokenizers (BPE)
-│   ├── 02-text-cleaner.md      # How System 3 cleans text & preserves meaning
-│   ├── 03-emotion-detection.md # System 1 architecture, dataset & cell-by-cell notes
-│   ├── 04-testing-own-photo.md # Testing System 1 on your own face (Colab CPU & Mac)
-│   └── images/
-│       └── test_confusion_matrix.png # MUTFER2024 test confusion matrix (87.8%)
-├── src/
-│   ├── text_cleaner/           # System 3 — runnable starter (stdlib only)
-│   │   └── cleaner.py
-│   ├── qa_system/              # System 2 — cloud-ready Q&A app
-│   │   ├── README.md           # Setup & Hugging Face Spaces deploy steps
-│   │   └── space/              # Self-contained Streamlit Space (app.py, knowledge/, ...)
-│   └── emotion_detection/      # System 1 — prediction script & setup notes
-│       ├── predict.py          # Predict emotion from a single face photo
-│       └── README.md
-├── notebooks/                  # Jupyter / Google Colab notebooks
-└── data/                       # Datasets (ignored by Git)
-```
+1. Go to https://share.streamlit.io and sign in with GitHub.
+2. **Create app** → repo `atmsoft-0/school-llm-qa`, branch `main`,
+   main file `app.py`.
+3. In **Advanced settings → Secrets**, paste:
+   ```toml
+   GEMINI_API_KEY = "your_key_here"
+   ```
+4. Click **Deploy** → you get a public URL usable from any laptop.
 
-## Quick Start — Run System 3 Right Now
+Get a free key at https://aistudio.google.com/apikey.
 
-No extra packages needed yet (uses Python's built-in libraries):
+## Required secret (any host)
 
-```bash
-python3 src/text_cleaner/cleaner.py
-```
+| Name | Value |
+| :--- | :--- |
+| `GEMINI_API_KEY` | API key from https://aistudio.google.com/apikey |
 
-## Quick Start — Test System 1 on Your Own Face
+Optional: `GEMINI_MODEL` (default `gemini-3.5-flash-lite`). On Hugging Face Spaces
+(requires PRO for Docker), add it under **Settings → Variables and secrets**.
 
-No GPU needed for inference; the saved checkpoint (`best_emotion_model.pt`)
-is downloaded from Google Drive into `models/` (gitignored).
+## How it works
 
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python3 src/emotion_detection/predict.py path/to/your_face.jpg
-```
-
-See [notes/04-testing-own-photo.md](notes/04-testing-own-photo.md) for the
-Colab CPU path and tips on framing/cropping selfies.
-
-## Learning Order
-
-1. **System 3 (Text Cleaner)** — pure Python text cleaning & semantic retention check
-2. **System 2 (Q&A System)** — context-aware LLM piped into System 3
-3. **System 1 (Emotion Detection)** — African facial expression dataset, preprocessing/augmentation, and model fine-tuning (on Google Colab GPU)
+1. Every markdown file in `knowledge/` is split into ~800-character chunks.
+2. Chunks are embedded locally with `sentence-transformers` (`all-MiniLM-L6-v2`).
+3. On each question, the top 4 most similar chunks are retrieved (cosine similarity).
+4. Gemini answers using only those chunks as context.
+5. The raw answer passes through `clean_ai_text()` from `cleaner.py` (a copy
+   of `src/text_cleaner/cleaner.py`) before being shown to the user.

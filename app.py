@@ -9,7 +9,7 @@ Runs on Hugging Face Spaces (Streamlit SDK) or locally:
 
 Environment / Space secret:
     GEMINI_API_KEY  — Google AI Studio API key (required to generate answers)
-    GEMINI_MODEL    — optional model name (default: gemini-2.5-flash)
+    GEMINI_MODEL    — optional model name (default: gemini-3.5-flash-lite)
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ load_dotenv()
 APP_DIR = Path(__file__).resolve().parent
 KNOWLEDGE_DIR = APP_DIR / "knowledge"
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"
-DEFAULT_LLM_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+DEFAULT_LLM_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 CHUNK_CHARS = 800
 CHUNK_OVERLAP = 120
 TOP_K = 4
