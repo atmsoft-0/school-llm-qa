@@ -23,6 +23,7 @@ school-llm-project/
 │   ├── 02-text-cleaner.md      # How System 3 cleans text & preserves meaning
 │   ├── 03-emotion-detection.md # System 1 architecture, dataset & cell-by-cell notes
 │   ├── 04-testing-own-photo.md # Testing System 1 on your own face (Colab CPU & Mac)
+│   ├── 05-moving-to-windows.md # Moving code, model, conversations & apps to Windows
 │   └── images/
 │       └── test_confusion_matrix.png # MUTFER2024 test confusion matrix (87.8%)
 ├── src/
